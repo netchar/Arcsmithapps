@@ -19,7 +19,7 @@ export interface ShowcaseItem {
 
 export type AppStoreStatus = "available" | "coming-soon";
 
-/** The App Store listing. "coming-soon" shows a label without a link, for an app that Apple has not released yet. */
+/** The App Store listing. "coming-soon" shows a label without a link, for an app that Apple has not released yet. "available" shows the link and the Smart App Banner. */
 export interface AppStoreListing {
   url: string;
   status: AppStoreStatus;

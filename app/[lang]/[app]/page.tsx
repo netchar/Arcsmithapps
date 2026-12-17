@@ -30,10 +30,17 @@ export async function generateMetadata({
   const app = getApp(slug, lang);
   if (!app) return { title: "Not Found" };
 
+  // Smart App Banner in Safari on iPhone and iPad, only for an app that is live in the App Store.
+  const appStoreId =
+    app.appStore?.status === "available"
+      ? app.appStore.url.match(/\/id(\d+)/)?.[1]
+      : undefined;
+
   return {
     title: app.name,
     description: `${app.tagline} — ${app.description}`,
     alternates: pageAlternates(lang, `/${slug}`),
+    ...(appStoreId && { itunes: { appId: appStoreId } }),
   };
 }
 
