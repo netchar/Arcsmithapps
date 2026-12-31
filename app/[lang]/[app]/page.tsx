@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getApp, getAllAppSlugs } from "@/lib/apps";
+import { getLegalDoc } from "@/lib/mdx";
 import { AppLandingHero } from "@/components/sections/AppLandingHero";
 import { ShowcaseStrip } from "@/components/sections/ShowcaseStrip";
 import { FeatureSpotlight } from "@/components/sections/FeatureSpotlight";
@@ -83,6 +84,7 @@ export default async function AppPage({ params }: PageProps) {
         appName={app.name}
         lang={lang}
         supportEmail={app.supportEmail}
+        termsTitle={getLegalDoc(app.slug, "terms", lang)?.frontmatter.title}
         dict={dict}
       />
     </div>
