@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Aboarder was called Viadays; early builds of the app link to the old addresses.
+  redirects: async () => [
+    {
+      source: "/viadays/:path*",
+      destination: "/aboarder/:path*",
+      permanent: true,
+    },
+    {
+      source: "/:lang(en|pl|ru)/viadays/:path*",
+      destination: "/:lang/aboarder/:path*",
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: "/(.*)",
