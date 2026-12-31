@@ -7,7 +7,8 @@ appName: Aboarder
 ## In Short
 
 - Your journal is stored on your phone. We have no server that receives it, and the app has no user accounts.
-- The app contains no advertising, no analytics and no crash reporting.
+- The app sends usage statistics to Google Analytics: which screens you open and which features you use. Your trips, dates and exact location are not in them. The statistics are on from the first start, and you can turn them off in **Settings → About the app → Share usage statistics**.
+- The app contains no advertising and no crash reporting.
 - Tracking is optional. The app finds the country on your phone and does not save the exact place.
 - If the backup of your phone is on, Google or Apple can keep a copy of the journal in your own account.
 
@@ -25,7 +26,7 @@ The app keeps one journal in its private storage. The journal contains:
 - your limits, the date when you plan to apply, and your settings
 - if tracking is on: the last country, with the date and the time
 
-The app does not ask for your name or email address. We do not receive this data and cannot see it.
+The app does not ask for your name or email address. We do not receive the journal and cannot see it. The usage statistics are separate from the journal, see "Usage Statistics".
 
 ## Location
 
@@ -33,12 +34,44 @@ If you turn on tracking, Aboarder collects location data in the background to re
 
 - The app uses the location only to find out which country you are in. It does this on your phone, with a built-in map.
 - The app saves the country, the date and the time. It does not save the coordinates.
-- We do not receive your location, and the app does not share it with anyone.
+- We do not receive this location, and the app does not share it with anyone.
+- The usage statistics do not use it. But Google finds out the country from your network address, see "Usage Statistics".
 - On Android the app asks only for the approximate location.
 
 Your phone finds its location with the services of Google or Apple. They can process location data under their own privacy policies.
 
 You can turn off tracking in the settings of the app, or take back the access in the settings of your phone. You can still add trips by hand.
+
+## Usage Statistics
+
+The app sends usage statistics to Google Analytics for Firebase, a service of Google. They show us which screens and features people use, so that we can improve the app. We see them in the reports of Google Analytics.
+
+**What the app sends:**
+
+- the name of the screen that you open, for example "Settings". The screens about a return home and about changing a saved trip are not sent
+- that you saved a new trip in the form, without anything about the trip
+- where you searched for past trips (calendar, calendar file, Google Maps Timeline or photos), whether the search found something, and that you added found trips
+- that you turned tracking on or off
+- that you saved a limit of your own, and whether it was a new one or a changed one
+- that you saved or shared the PDF with your trips
+
+**What Google adds:**
+
+- a random number of this installation of the app
+- the time of the events, the first start, the start and length of each use, and updates of the app
+- the model and language of your phone, and the versions of the system and the app
+- the country, which Google finds out from your network address (IP address). If you open the app on a trip, this can be the country where you are at that moment
+- on Android also the removal of the app, and the store or link from which you installed it
+
+Google says that it does not store the network addresses of users in the EU, Switzerland and the United Kingdom.
+
+**What is never sent:** your trips, their countries and dates, the purpose of a trip, your documents, the countries and numbers of your limits, the coordinates of your phone, your photos and your calendar events. The app does not use advertising identifiers, and we do not use the statistics for advertising.
+
+**How to turn the statistics off:** open **Settings → About the app** and turn off **Share usage statistics**. The app then stops collecting statistics and deletes the statistics data from your phone. The app works the same without them.
+
+**Legal basis.** We rely on our legitimate interest in understanding how the app is used and improving it (Article 6(1)(f) GDPR). You can object at any time: turn the statistics off.
+
+**Where the data goes.** Google processes the statistics for us and can do this outside the European Economic Area, for example in the United States. Google uses safeguards for such transfers, such as the EU–U.S. Data Privacy Framework or Standard Contractual Clauses.
 
 ## Search for Past Trips
 
@@ -59,10 +92,11 @@ All of these are optional. Without them you can keep the journal by hand.
 - **Calendar:** to find past trips in your events. The app only reads the calendar. iPhone offers no read-only access, so it asks for full access
 - **Notifications:** to tell you about a recorded trip and about a limit that is about to end
 
-On Android the app also has technical permissions for work in the background: start after a restart of the phone, network state, wake lock and foreground service. The Android app has no permission to use the internet.
+On Android the app also has technical permissions for work in the background: start after a restart of the phone, network state, wake lock and foreground service. It also has access to the internet. On both Android and iPhone, the app uses the internet only for the usage statistics.
 
 ## When Data Leaves Your Phone
 
+- **Usage statistics.** While they are on, the app sends them to Google. The section "Usage Statistics" lists what is in them.
 - **Backup.** If backup is on, the journal is part of the Google or iCloud backup of your phone. If you back up an iPhone to a computer, the journal can be in that copy too. Google and Apple handle backups under their own privacy policies.
 - **The PDF with your trips.** The app creates it on your phone. It goes only where you save or send it.
 - **Links.** Links to the sources of the rules open in your browser. The privacy policies of those websites apply there.
@@ -82,6 +116,7 @@ The journal stays on your phone until you delete it.
 - You can delete trips, documents and your own limits in the app, one by one.
 - To delete everything at once, uninstall the app. On Android you can also clear the data of the app in the settings of your phone.
 - The backup is separate. Delete it in your Google or iCloud settings. On Android the journal can come back from the backup when you install the app again.
+- Google Analytics keeps the data about single events and installations for 2 months and deletes older data once a month. After that, only totals that do not refer to a single installation stay in the reports. If you turn the statistics off, the app sends nothing new. What it sent before stays at Google until it is deleted in this way.
 - The last PDF stays in the temporary storage of the app until you create the next one or the system removes it.
 
 ## Security
@@ -91,6 +126,8 @@ The journal is in the private storage of the app, which the operating system pro
 ## Your Rights
 
 The journal is only on your phone, so you can see, correct and delete it yourself. We have no copy of it.
+
+You can object to the usage statistics by turning them off in the settings of the app. The statistics do not contain your name or email address, so we usually cannot tell which of them are yours. If you have a question or a request about them, write to us.
 
 For the data that you send us by email, you can ask for access, correction, deletion or restriction, and you can object to its use. Write to the address below. You can also complain to your data protection authority. In Poland it is the President of the Personal Data Protection Office (UODO).
 
