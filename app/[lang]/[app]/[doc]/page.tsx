@@ -11,6 +11,11 @@ interface PageProps {
   params: Promise<{ lang: string; app: string; doc: string }>;
 }
 
+/** The files keep the date in English, for example "December 31, 2026". The page shows it in its own language. */
+function formatDate(date: string, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date} UTC`));
+}
+
 export async function generateStaticParams() {
   const paths = getAllLegalPaths();
   return locales.flatMap((lang) =>
@@ -61,7 +66,7 @@ export default async function LegalPage({ params }: PageProps) {
         {frontmatter.title}
       </h1>
       <p className="mt-2 text-sm text-text-muted">
-        Last updated: {frontmatter.lastUpdated}
+        {dict.legal.lastUpdated}: {formatDate(frontmatter.lastUpdated, lang)}
       </p>
 
       <article className="prose prose-invert mt-10 max-w-none">
