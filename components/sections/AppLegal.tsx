@@ -7,6 +7,8 @@ interface AppLegalProps {
   appName: string;
   lang: string;
   supportEmail?: string;
+  /** The title of the terms page of this app, so that the link and the page have the same name. */
+  termsTitle?: string;
   dict: {
     legal: { privacyPolicy: string; terms: string; support: string };
   };
@@ -17,6 +19,7 @@ export function AppLegal({
   appName,
   lang,
   supportEmail,
+  termsTitle,
   dict,
 }: AppLegalProps) {
   return (
@@ -36,7 +39,7 @@ export function AppLegal({
             className="inline-flex items-center gap-2 text-text-muted hover:text-text-secondary transition-colors"
           >
             <FileText size={14} />
-            {dict.legal.terms}
+            {termsTitle ?? dict.legal.terms}
           </Link>
           {supportEmail && (
             <>
