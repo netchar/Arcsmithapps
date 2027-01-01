@@ -1,13 +1,14 @@
 ---
 title: Polityka prywatności
-lastUpdated: "December 31, 2026"
+lastUpdated: "January 1, 2027"
 appName: Aboarder
 ---
 
 ## W skrócie
 
 - Dziennik jest przechowywany na Twoim telefonie. Nie mamy serwera, który go otrzymuje, a aplikacja nie ma kont użytkowników.
-- Aplikacja nie zawiera reklam, analityki ani raportowania awarii.
+- Aplikacja wysyła statystyki użycia do Google Analytics: które ekrany otwierasz i z jakich funkcji korzystasz. Nie ma w nich Twoich podróży, dat ani dokładnej lokalizacji. Statystyki są włączone od pierwszego uruchomienia i możesz je wyłączyć w **Settings → About the app → Share usage statistics**.
+- Aplikacja nie zawiera reklam ani raportowania awarii.
 - Śledzenie podróży jest opcjonalne. Aplikacja ustala kraj na telefonie i nie zapisuje dokładnego miejsca.
 - Jeśli kopia zapasowa telefonu jest włączona, Google lub Apple mogą przechowywać kopię dziennika na Twoim koncie.
 
@@ -25,7 +26,7 @@ Aplikacja prowadzi jeden dziennik w swojej prywatnej pamięci. Dziennik zawiera:
 - Twoje limity, datę planowanego złożenia wniosku i ustawienia
 - jeśli śledzenie jest włączone: ostatni kraj, datę i godzinę
 
-Aplikacja nie pyta o imię i nazwisko ani adres e-mail. Nie otrzymujemy tych danych i ich nie widzimy.
+Aplikacja nie pyta o imię i nazwisko ani adres e-mail. Nie otrzymujemy dziennika i go nie widzimy. Statystyki użycia są oddzielone od dziennika, opisuje je sekcja „Statystyki użycia”.
 
 ## Lokalizacja
 
@@ -33,12 +34,44 @@ Jeśli włączysz śledzenie, Aboarder zbiera dane o lokalizacji w tle, aby zapi
 
 - Lokalizacja służy tylko do ustalenia, w jakim kraju jesteś. Dzieje się to na telefonie, na podstawie wbudowanej mapy.
 - Aplikacja zapisuje kraj, datę i godzinę. Nie zapisuje współrzędnych.
-- Nie otrzymujemy Twojej lokalizacji, a aplikacja nikomu jej nie przekazuje.
+- Nie otrzymujemy tej lokalizacji, a aplikacja nikomu jej nie przekazuje.
+- Statystyki użycia z niej nie korzystają. Google ustala jednak kraj na podstawie Twojego adresu sieciowego, zobacz sekcję „Statystyki użycia”.
 - Na Androidzie aplikacja prosi tylko o przybliżoną lokalizację.
 
 Telefon ustala swoją lokalizację za pomocą usług Google lub Apple. Mogą one przetwarzać dane o lokalizacji zgodnie z własnymi politykami prywatności.
 
 Śledzenie możesz wyłączyć w ustawieniach aplikacji, a dostęp cofnąć w ustawieniach telefonu. Podróże nadal możesz dodawać ręcznie.
+
+## Statystyki użycia
+
+Aplikacja wysyła statystyki użycia do Google Analytics dla Firebase, usługi Google. Dzięki nim widzimy, z jakich ekranów i funkcji korzystają użytkownicy, i możemy ulepszać aplikację. Oglądamy je w raportach Google Analytics.
+
+**Co wysyła aplikacja:**
+
+- nazwę otwartego ekranu, na przykład „Settings”. Ekrany dotyczące powrotu do domu i poprawiania zapisanej podróży nie są wysyłane
+- informację, że zapisano nową podróż w formularzu, bez żadnych danych o podróży
+- gdzie szukano dawnych podróży (kalendarz, plik kalendarza, oś czasu Map Google lub zdjęcia), czy coś znaleziono i że dodano znalezione podróże
+- informację o włączeniu lub wyłączeniu śledzenia
+- informację o zapisaniu własnego limitu, nowego lub zmienionego
+- informację o zapisaniu lub udostępnieniu pliku PDF z podróżami
+
+**Co dodaje Google:**
+
+- losowy numer tej instalacji aplikacji
+- czas zdarzeń, pierwsze uruchomienie, początek i długość każdego użycia oraz aktualizacje aplikacji
+- model i język telefonu oraz wersje systemu i aplikacji
+- kraj, który Google ustala na podstawie Twojego adresu sieciowego (adresu IP). Jeśli otwierasz aplikację w podróży, może to być kraj, w którym właśnie jesteś
+- na Androidzie także usunięcie aplikacji oraz sklep lub link, z którego ją zainstalowano
+
+Google informuje, że nie przechowuje adresów sieciowych użytkowników z UE, Szwajcarii i Wielkiej Brytanii.
+
+**Czego aplikacja nigdy nie wysyła:** podróży, ich krajów i dat, celu podróży, dokumentów, krajów i liczb z Twoich limitów, współrzędnych telefonu, zdjęć ani wydarzeń z kalendarza. Aplikacja nie używa identyfikatorów reklamowych, a my nie używamy statystyk do reklam.
+
+**Jak wyłączyć statystyki:** otwórz **Settings → About the app** i wyłącz **Share usage statistics**. Aplikacja przestanie zbierać statystyki i usunie ich dane z telefonu. Bez nich działa tak samo.
+
+**Podstawa prawna.** Opieramy się na naszym prawnie uzasadnionym interesie: chcemy rozumieć, jak używana jest aplikacja, i ją ulepszać (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw w każdej chwili: wyłącz statystyki.
+
+**Dokąd trafiają dane.** Google przetwarza statystyki dla nas i może to robić poza Europejskim Obszarem Gospodarczym, na przykład w Stanach Zjednoczonych. Google stosuje zabezpieczenia takiego przekazywania, na przykład EU–U.S. Data Privacy Framework lub standardowe klauzule umowne.
 
 ## Wyszukiwanie dawnych podróży
 
@@ -59,10 +92,11 @@ Wszystkie są opcjonalne. Bez nich możesz prowadzić dziennik ręcznie.
 - **Kalendarz:** aby znaleźć dawne podróże w wydarzeniach. Aplikacja tylko odczytuje kalendarz. iPhone nie oferuje dostępu tylko do odczytu, dlatego prosi o pełny dostęp
 - **Powiadomienia:** aby poinformować o zapisanej podróży i o limicie, który wkrótce się skończy
 
-Na Androidzie aplikacja ma też uprawnienia techniczne do pracy w tle: uruchamianie po restarcie telefonu, stan sieci, wake lock i foreground service. Aplikacja na Androida nie ma uprawnienia dostępu do internetu.
+Na Androidzie aplikacja ma też uprawnienia techniczne do pracy w tle: uruchamianie po restarcie telefonu, stan sieci, wake lock i foreground service. Ma też dostęp do internetu. Zarówno na Androidzie, jak i na iPhonie aplikacja używa internetu tylko do statystyk użycia.
 
 ## Kiedy dane opuszczają telefon
 
+- **Statystyki użycia.** Gdy są włączone, aplikacja wysyła je do Google. Ich zawartość opisuje sekcja „Statystyki użycia”.
 - **Kopia zapasowa.** Jeśli kopia zapasowa jest włączona, dziennik jest częścią kopii telefonu w Google lub iCloud. Jeśli zapisujesz kopię iPhone'a na komputerze, dziennik może być także w niej. Google i Apple przetwarzają kopie zgodnie z własnymi politykami prywatności.
 - **PDF z podróżami.** Aplikacja tworzy go na telefonie. Trafia tylko tam, gdzie go zapiszesz lub wyślesz.
 - **Linki.** Linki do źródeł zasad otwierają się w przeglądarce. Na tych stronach obowiązują ich polityki prywatności.
@@ -82,6 +116,7 @@ Dziennik pozostaje na telefonie, dopóki go nie usuniesz.
 - Podróże, dokumenty i własne limity możesz usuwać w aplikacji, pojedynczo.
 - Aby usunąć wszystko naraz, odinstaluj aplikację. Na Androidzie możesz też wyczyścić dane aplikacji w ustawieniach telefonu.
 - Kopia zapasowa jest osobna. Usuń ją w ustawieniach Google lub iCloud. Na Androidzie dziennik może wrócić z kopii po ponownej instalacji aplikacji.
+- Google Analytics przechowuje dane o pojedynczych zdarzeniach i instalacjach przez 2 miesiące, a starsze usuwa raz w miesiącu. Potem w raportach zostają tylko sumy, które nie dotyczą pojedynczej instalacji. Jeśli wyłączysz statystyki, aplikacja nie wyśle nic nowego. To, co wysłała wcześniej, pozostanie w Google, dopóki nie zostanie w ten sposób usunięte.
 - Ostatni PDF pozostaje w pamięci tymczasowej aplikacji, dopóki nie utworzysz następnego lub system go nie usunie.
 
 ## Bezpieczeństwo
@@ -91,6 +126,8 @@ Dziennik znajduje się w prywatnej pamięci aplikacji, którą system operacyjny
 ## Twoje prawa
 
 Dziennik jest tylko na Twoim telefonie, więc możesz go samodzielnie przeglądać, poprawiać i usuwać. Nie mamy jego kopii.
+
+Sprzeciw wobec statystyk użycia możesz wnieść, wyłączając je w ustawieniach aplikacji. Statystyki nie zawierają imienia, nazwiska ani adresu e-mail, dlatego zwykle nie możemy ustalić, które z nich dotyczą Ciebie. Jeśli masz pytanie lub żądanie w tej sprawie, napisz do nas.
 
 W przypadku danych, które wysyłasz nam e-mailem, możesz żądać dostępu, sprostowania, usunięcia lub ograniczenia przetwarzania, a także wnieść sprzeciw. Napisz na adres podany niżej. Możesz też złożyć skargę do organu ochrony danych. W Polsce jest to Prezes Urzędu Ochrony Danych Osobowych (UODO).
 
