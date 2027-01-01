@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
       destination: "/:lang/aboarder/:path*",
       permanent: true,
     },
+    // Wheelthy was called Roadlane; early builds of the app and its purchase screen link to the old addresses.
+    {
+      source: "/roadlane/:path*",
+      destination: "/wheelthy/:path*",
+      permanent: true,
+    },
+    {
+      source: "/:lang(en|pl|ru)/roadlane/:path*",
+      destination: "/:lang/wheelthy/:path*",
+      permanent: true,
+    },
   ],
   headers: async () => [
     {
